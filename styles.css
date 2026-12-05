@@ -7,6 +7,7 @@
 html { scroll-behavior:smooth; }
 body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); }
 :root[data-theme="forest"] { color-scheme:dark; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.4s; animation-timing-function:ease; }
 a { color:inherit; }
 .page-noise { position:fixed; inset:0; z-index:-1; opacity:.22; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
 .site-header, main, footer { max-width:1280px; margin:auto; padding-left:clamp(1.4rem,5vw,4.8rem); padding-right:clamp(1.4rem,5vw,4.8rem); }

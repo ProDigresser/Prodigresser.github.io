@@ -131,10 +131,15 @@
         themeColor.content = colours.paper;
         if (persist) localStorage.setItem('laurencewalshe-theme', theme);
       };
+      const switchTheme = (theme, persist = false) => {
+        if (theme === document.documentElement.dataset.theme) return;
+        if (!document.startViewTransition) return applyTheme(theme, persist);
+        document.startViewTransition(() => applyTheme(theme, persist));
+      };
       applyTheme(savedTheme || (systemDarkMode.matches ? 'forest' : 'lavender'));
-      themeButtons.forEach((button) => button.addEventListener('click', () => applyTheme(button.dataset.themeChoice, true)));
+      themeButtons.forEach((button) => button.addEventListener('click', () => switchTheme(button.dataset.themeChoice, true)));
       systemDarkMode.addEventListener('change', (event) => {
-        if (!localStorage.getItem('laurencewalshe-theme')) applyTheme(event.matches ? 'forest' : 'lavender');
+        if (!localStorage.getItem('laurencewalshe-theme')) switchTheme(event.matches ? 'forest' : 'lavender');
       });
     </script>
   </body>
